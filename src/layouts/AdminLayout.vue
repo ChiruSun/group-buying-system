@@ -1,3 +1,16 @@
+<script setup>
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/authStore'
+
+const router = useRouter()
+const authStore = useAuthStore()
+
+async function handleLogout() {
+  authStore.logout()
+  await router.replace({ name: 'login' })
+}
+</script>
+
 <template>
   <el-container class="admin-layout">
     <el-aside width="200px" class="admin-sidebar">
@@ -14,13 +27,37 @@
     </el-aside>
 
     <el-container class="admin-body">
-      <el-header class="admin-header">
-        <span>管理後台</span>
+<el-header class="admin-header">
+  <span>管理後台</span>
 
-        <RouterLink :to="{ name: 'home' }">
-          <el-button>返回會員前台</el-button>
-        </RouterLink>
-      </el-header>
+  <div class="admin-actions">
+    <template v-if="authStore.isLoggedIn">
+      <span>{{ authStore.currentUser.name }}</span>
+
+      <el-button
+        @click="router.push({ name: 'home' })"
+      >
+        會員前台
+      </el-button>
+
+      <el-button
+        type="danger"
+        plain
+        @click="handleLogout"
+      >
+        登出
+      </el-button>
+    </template>
+
+    <el-button
+      v-else
+      type="primary"
+      @click="router.push({ name: 'login' })"
+    >
+      登入
+    </el-button>
+  </div>
+</el-header>
 
       <el-main>
         <RouterView />
@@ -55,7 +92,22 @@
   border-bottom: 1px solid var(--el-border-color);
 }
 
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+
 @media (max-width: 767px) {
+   .admin-header {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
   .admin-sidebar {
     display: none;
   }

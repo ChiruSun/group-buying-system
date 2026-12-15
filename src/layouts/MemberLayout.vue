@@ -1,3 +1,17 @@
+<script setup>
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/authStore'
+
+const router = useRouter()
+const authStore = useAuthStore()
+
+async function handleLogout() {
+  authStore.logout()
+  await router.replace({ name: 'login' })
+}
+</script>
+
+
 <template>
   <div class="member-layout">
     <header class="border-bottom">
@@ -9,9 +23,34 @@
           團購訂單管理系統
         </RouterLink>
 
-        <RouterLink :to="{ name: 'admin' }">
-          管理後台
-        </RouterLink>
+        <div class="d-flex align-items-center gap-2">
+  <template v-if="authStore.isLoggedIn">
+    <span>{{ authStore.currentUser.name }}</span>
+
+    <RouterLink
+      v-if="authStore.isAdmin"
+      :to="{ name: 'admin' }"
+    >
+      管理後台
+    </RouterLink>
+
+    <button
+      type="button"
+      class="btn-text theme-primary"
+      @click="handleLogout"
+    >
+      登出
+    </button>
+  </template>
+
+  <RouterLink
+    v-else
+    :to="{ name: 'login' }"
+    class="btn-solid theme-primary"
+  >
+    登入
+  </RouterLink>
+</div>
       </nav>
     </header>
 
