@@ -1,0 +1,26 @@
+[
+  {
+    "id": "admin-001",
+    "name": "團購管理者",
+    "role": "admin",
+    "status": "active"
+  },
+  {
+    "id": "member-001",
+    "name": "測試會員 A",
+    "role": "member",
+    "status": "active"
+  },
+  {
+    "id": "member-002",
+    "name": "測試會員 B",
+    "role": "member",
+    "status": "active"
+  },
+  {
+    "id": "member-003",
+    "name": "測試會員 C（停權）",
+    "role": "member",
+    "status": "suspended"
+  }
+]
