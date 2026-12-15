@@ -23,6 +23,9 @@ async function handleLogout() {
         <el-menu-item index="/admin">
           管理首頁
         </el-menu-item>
+        <el-menu-item index="/admin/members">
+  會員管理
+</el-menu-item>
       </el-menu>
     </el-aside>
 

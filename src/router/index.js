@@ -8,6 +8,8 @@ import { useAuthStore } from '../stores/authStore'
 import MemberLayout from '../layouts/MemberLayout.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import AuthLayout from '../layouts/AuthLayout.vue'
+import MemberManageView from '../views/admin/MemberManageView.vue'
+import InvitationView from '../views/auth/InvitationView.vue'
 
 import BootstrapDemo from '../components/demo/BootstrapDemo.vue'
 import ElementPlusDemo from '../components/demo/ElementPlusDemo.vue'
@@ -43,6 +45,11 @@ const routes = [
         name: 'admin',
         component: ElementPlusDemo,
       },
+      {
+  path: 'members',
+  name: 'admin-members',
+  component: MemberManageView,
+},
     ],
   },
   {
@@ -69,6 +76,20 @@ const routes = [
     name: 'not-found',
     component: NotFoundView,
   },
+  {
+  path: '/invite',
+  component: AuthLayout,
+  meta: {
+    guestOnly: true,
+  },
+  children: [
+    {
+      path: '',
+      name: 'invite',
+      component: InvitationView,
+    },
+  ],
+},
 ]
 
 const router = createRouter({
@@ -78,7 +99,7 @@ const router = createRouter({
 
 router.beforeEach(to => {
   const authStore = useAuthStore()
-
+  authStore.restoreSession()
   if (to.meta.requiresAuth && !authStore.isLoggedIn) {
     return { name: 'login' }
   }

@@ -1,12 +1,10 @@
-import members from '../mocks/members.json'
+import { getMember } from './memberService'
 import { MEMBER_STATUS } from '../constants/member'
 
 const SESSION_KEY = 'group-buying:session'
 
 export function login(memberId) {
-  const member = members.find(
-    member => member.id === memberId
-  )
+  const member = getMember(memberId)
 
   if (!member) {
     throw new Error('找不到會員')
@@ -30,13 +28,9 @@ export function getSession() {
 
   if (!memberId) return null
 
-  const member = members.find(
-    member =>
-      member.id === memberId &&
-      member.status === MEMBER_STATUS.ACTIVE
-  )
+  const member = getMember(memberId)
 
-  if (!member) {
+  if (!member || member.status !== MEMBER_STATUS.ACTIVE) {
     logout()
     return null
   }

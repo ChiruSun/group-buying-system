@@ -2,11 +2,12 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/authStore'
-import members from '../../mocks/members.json'
+import { getMembers } from '../../services/memberService'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
+const members = getMembers()
 const selectedMemberId = ref('')
 const errorMessage = ref('')
 
