@@ -3,6 +3,8 @@ import {
   createWebHashHistory,
 } from 'vue-router'
 
+import { useAuthStore } from '../stores/authStore'
+
 import MemberLayout from '../layouts/MemberLayout.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import AuthLayout from '../layouts/AuthLayout.vue'
@@ -10,12 +12,16 @@ import AuthLayout from '../layouts/AuthLayout.vue'
 import BootstrapDemo from '../components/demo/BootstrapDemo.vue'
 import ElementPlusDemo from '../components/demo/ElementPlusDemo.vue'
 import LoginView from '../views/auth/LoginView.vue'
+import ForbiddenView from '../views/error/ForbiddenView.vue'
 import NotFoundView from '../views/error/NotFoundView.vue'
 
 const routes = [
   {
     path: '/',
     component: MemberLayout,
+    meta: {
+      requiresAuth: true,
+    },
     children: [
       {
         path: '',
@@ -27,6 +33,10 @@ const routes = [
   {
     path: '/admin',
     component: AdminLayout,
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true,
+    },
     children: [
       {
         path: '',
@@ -38,6 +48,9 @@ const routes = [
   {
     path: '/login',
     component: AuthLayout,
+    meta: {
+      guestOnly: true,
+    },
     children: [
       {
         path: '',
@@ -45,6 +58,11 @@ const routes = [
         component: LoginView,
       },
     ],
+  },
+  {
+    path: '/403',
+    name: 'forbidden',
+    component: ForbiddenView,
   },
   {
     path: '/:pathMatch(.*)*',
@@ -56,6 +74,26 @@ const routes = [
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes,
+})
+
+router.beforeEach(to => {
+  const authStore = useAuthStore()
+
+  if (to.meta.requiresAuth && !authStore.isLoggedIn) {
+    return { name: 'login' }
+  }
+
+  if (to.meta.requiresAdmin && !authStore.isAdmin) {
+    return { name: 'forbidden' }
+  }
+
+  if (to.meta.guestOnly && authStore.isLoggedIn) {
+    return {
+      name: authStore.isAdmin ? 'admin' : 'home',
+    }
+  }
+
+  return true
 })
 
 export default router
