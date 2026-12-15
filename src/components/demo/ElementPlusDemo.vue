@@ -3,10 +3,14 @@
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useCounterStore } from '../../stores/counterStore'
+import { getDemoProducts } from '../../services/demoService'
 
 const counterStore = useCounterStore()
 const inputValue = ref('')
 const dialogVisible = ref(false)
+const apiProducts = ref([])
+const isLoading = ref(false)
+const errorMessage = ref('')
 
 const tableData = [
   {
@@ -34,12 +38,64 @@ const showMessage = () => {
 
   ElMessage.success(`輸入內容：${inputValue.value}`)
 }
+
+async function fetchDemoProducts() {
+  if (isLoading.value) return
+
+  isLoading.value = true
+  errorMessage.value = ''
+  apiProducts.value = []
+
+  try {
+    apiProducts.value = await getDemoProducts()
+    ElMessage.success('資料取得成功')
+  } catch (error) {
+    errorMessage.value = '無法取得測試商品資料'
+    console.error(error)
+  } finally {
+    isLoading.value = false
+  }
+}
+
 </script>
 
 <template>
   <section class="element-plus-demo">
     <h2>Element Plus 整合測試</h2>
+    <el-card>
+  <template #header>
+    <span>Axios HTTP Request 測試</span>
+  </template>
 
+  <el-button
+    type="primary"
+    :loading="isLoading"
+    :disabled="isLoading"
+    @click="fetchDemoProducts"
+  >
+    取得測試資料
+  </el-button>
+
+  <el-alert
+    v-if="errorMessage"
+    :title="errorMessage"
+    type="error"
+    :closable="false"
+    class="api-error"
+  />
+
+  <el-table
+    v-if="apiProducts.length"
+    :data="apiProducts"
+    stripe
+    border
+    class="api-table"
+  >
+    <el-table-column prop="id" label="商品編號" />
+    <el-table-column prop="name" label="商品名稱" />
+    <el-table-column prop="price" label="價格" />
+  </el-table>
+</el-card>
 <el-card>
   <template #header>
     <span>Pinia 全域狀態測試</span>
@@ -158,5 +214,10 @@ const showMessage = () => {
 
 .element-plus-demo h2 {
   margin: 0;
+}
+
+.api-table,
+.api-error {
+  margin-top: 16px;
 }
 </style>
