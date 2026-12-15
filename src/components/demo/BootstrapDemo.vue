@@ -1,8 +1,8 @@
 
 <script setup>
-import { ref } from 'vue'
+import { useCounterStore } from '../../stores/counterStore'
 
-const count = ref(0)
+const counterStore = useCounterStore()
 </script>
 
 <template>
@@ -12,7 +12,7 @@ const count = ref(0)
     </h1>
 
     <p class="mb-4">
-      Bootstrap 6.0.0-alpha.2 整合測試
+      Bootstrap 6 + Pinia 整合測試
     </p>
 
     <div class="row g-3">
@@ -21,19 +21,39 @@ const count = ref(0)
           <div class="card-body">
             <h2>會員前台</h2>
 
-            <p>Bootstrap 元件樣式測試</p>
-
-            <button
-              type="button"
-              class="btn-solid theme-primary"
-              @click="count++"
-            >
-              測試按鈕
-            </button>
-
-            <p class="mt-3 mb-0">
-              點擊次數：{{ count }}
+            <p>
+              共用計數器：{{ counterStore.count }}
             </p>
+
+            <p>
+              雙倍數值：{{ counterStore.doubleCount }}
+            </p>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button
+                type="button"
+                class="btn-solid theme-primary"
+                @click="counterStore.increment()"
+              >
+                增加
+              </button>
+
+              <button
+                type="button"
+                class="btn-solid theme-primary"
+                @click="counterStore.decrement()"
+              >
+                減少
+              </button>
+
+              <button
+                type="button"
+                class="btn-text theme-primary"
+                @click="counterStore.reset()"
+              >
+                重設
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -41,20 +61,19 @@ const count = ref(0)
       <div class="col-12 md:col-6">
         <section class="card h-100">
           <div class="card-body">
-            <h2>RWD 測試</h2>
+            <h2>跨頁面狀態測試</h2>
 
             <p>
-              手機顯示單欄，
-              平板及桌面顯示雙欄。
+              修改計數器後，切換至管理後台，
+              確認計數仍然保留。
             </p>
 
-            <button
-              type="button"
-              class="btn-text theme-primary"
-              @click="count = 0"
+            <RouterLink
+              :to="{ name: 'admin' }"
+              class="btn-solid theme-primary"
             >
-              重設計數
-            </button>
+              前往管理後台
+            </RouterLink>
           </div>
         </section>
       </div>

@@ -2,7 +2,9 @@
 <script setup>
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { useCounterStore } from '../../stores/counterStore'
 
+const counterStore = useCounterStore()
 const inputValue = ref('')
 const dialogVisible = ref(false)
 
@@ -37,6 +39,39 @@ const showMessage = () => {
 <template>
   <section class="element-plus-demo">
     <h2>Element Plus 整合測試</h2>
+
+<el-card>
+  <template #header>
+    <span>Pinia 全域狀態測試</span>
+  </template>
+
+  <p>
+    共用計數器：{{ counterStore.count }}
+  </p>
+
+  <p>
+    雙倍數值：{{ counterStore.doubleCount }}
+  </p>
+
+  <el-button
+    type="primary"
+    @click="counterStore.increment()"
+  >
+    增加
+  </el-button>
+
+  <el-button @click="counterStore.decrement()">
+    減少
+  </el-button>
+
+  <el-button
+    type="danger"
+    plain
+    @click="counterStore.reset()"
+  >
+    重設
+  </el-button>
+</el-card>
 
     <el-card>
       <template #header>
