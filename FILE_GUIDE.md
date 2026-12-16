@@ -1,4 +1,4 @@
-﻿# 專案檔案用途索引（File Guide）
+# 專案檔案用途索引（File Guide）
 
 > 專案：`group-buying-system`｜團購訂單管理系統
 > MVP 範圍：階段 01～18；16～18 程式與自動化驗收完成，人工驗收依使用者指示跳過。正式營運、Supabase 與公開部署不在範圍。
@@ -13,7 +13,6 @@ group-buying-system/
 ├── dist/                              # Production Build 產物
 ├── public/
 │   ├── demo/
-│   │   └── axios-test.json             # Axios 測試資料
 │   └── vite.svg                        # Vite 預設圖片（若仍存在）
 ├── src/
 │   ├── assets/
@@ -35,7 +34,6 @@ group-buying-system/
 │   │   └── index.js                    # 路由設定
 │   ├── services/
 │   │   ├── http.js                     # 共用 Axios Instance
-│   │   ├── demoService.js              # Axios 測試 Service
 │   │   ├── authService.js              # 模擬登入與 Session
 │   │   ├── memberService.js            # 會員及邀請資料
 │   │   ├── productService.js           # 商品 CRUD 與訂單關聯刪除檢查
@@ -118,7 +116,6 @@ group-buying-system/
 | `src/style.css` | 專案自訂全域 CSS；已移除 Vite 預設樣式，供必要的共用樣式與相容性修正使用。 |
 | `src/assets/` | 需要由 Vite 處理的圖片等靜態資源。 |
 | `public/` | 可透過網站 URL 直接存取的靜態檔案，建構時複製至輸出目錄。 |
-| `public/demo/axios-test.json` | 提供三筆測試商品，供 Axios GET Request 驗證使用，非正式商品資料。 |
 
 ## 4. 路由、Layout 與頁面
 
@@ -155,7 +152,7 @@ group-buying-system/
 | 檔案 | 用途 |
 | --- | --- |
 | `src/components/demo/BootstrapDemo.vue` | 驗證 Bootstrap 6 元件、RWD、Pinia 共用計數器及前後台路由切換。 |
-| `src/components/demo/ElementPlusDemo.vue` | 驗證 Element Plus 表單、輸入框、表格、Dialog、Message，以及 Pinia 共用計數器、Axios 請求與 Loading/Error 狀態；包含 MockAPI 商品讀取、巢狀陣列驗證與 Loading/Error 測試。 |
+| `src/components/demo/ElementPlusDemo.vue` | 驗證 Element Plus 表單、表格、Dialog、Message、Pinia 共用計數器及 MockAPI 商品讀取。 |
 | `src/components/HelloWorld.vue`（若存在） | Vite 預設範例元件，目前架構已不使用。 |
 | `src/assets/vue.svg`（若存在） | Vue 預設 Logo，目前測試畫面已不使用。 |
 | `public/vite.svg`（若存在） | Vite 預設 Logo，可能仍被 `index.html` 的 favicon 引用。 |
@@ -166,7 +163,6 @@ group-buying-system/
 | --- | --- |
 | `src/stores/counterStore.js` | Pinia Setup Store 測試，管理 `count`、`doubleCount` 與 `increment()`、`decrement()`、`reset()`，驗證跨頁面共用狀態。 |
 | `src/services/http.js` | 共用 Axios Instance，集中設定 `VITE_API_BASE_URL`、10 秒 Timeout 與 Accept Header。 |
-| `src/services/demoService.js` | 透過 `http.js` 取得本地測試 JSON，驗證 `products` 為陣列並回傳商品資料。 |
 | `src/constants/member.js` | 集中定義 `MEMBER_ROLE`（admin、member）與 `MEMBER_STATUS`（active、suspended）。 |
 | `src/mocks/members.json` | 本地模擬會員資料，包含一位管理者、兩位正常會員及一位停權測試會員；不含真實個資。 |
 | `src/stores/authStore.js` | 全域 currentUser、isLoggedIn、isAdmin、isMember；login/logout/restoreSession。 |
@@ -218,11 +214,9 @@ group-buying-system/
 - `src/components/demo/BootstrapDemo.vue`
 - `src/components/demo/ElementPlusDemo.vue`
 - `src/stores/counterStore.js`
-- `src/services/demoService.js`
-- `public/demo/axios-test.json`
 - `tests/unit/counterStore.test.js`
 
-這些檔案目前仍有路由、元件或測試相依關係，不要直接刪除。`LoginView.vue` 已為模擬登入頁面；模擬會員資料、Auth/Member Service 及其測試屬目前 MVP 架構，並非可直接刪除的 Demo。
+上述 Demo 元件、Store 與測試仍有路由、元件或測試相依關係，不要直接刪除。Axios 本地測試 Service 與 JSON 資料已移除；MockAPI 商品讀取仍使用共用 Axios Instance。`LoginView.vue` 已為模擬登入頁面；模擬會員資料、Auth/Member Service 及其測試屬目前 MVP 架構。
 
 ## 10. 交接文件與階段 15 已完成：異動
 

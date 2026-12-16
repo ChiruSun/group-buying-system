@@ -1,4 +1,4 @@
-﻿# 開發進度與現有程式碼契約
+# 開發進度與現有程式碼契約
 
 > 基準：2026-12-16。MVP 共 18 階段；01–15 已由使用者回報完成，16–18 程式與自動化驗收完成。使用者指示跳過 16–19 人工驗收，正式營運與 Supabase 已移出 MVP 範圍。依此範圍計為 18/18（100%）。
 
@@ -56,9 +56,8 @@
 - Pinia：Setup Store；直接 `store.field` 存取，沒有 persistence plugin。階段 06 安裝指令為 `npm install pinia @vue/devtools-api`，不據此推定實際版本。
 - Axios：`src/services/http.js` default export `http`，`axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL || undefined, timeout: 10000, headers: { Accept: 'application/json' } })`。無 Interceptors、Retry。Service 取出 response.data，不讓 Component 直接呼叫 Axios。
 - `.env.example`、`.env.development` 皆以 `VITE_API_BASE_URL=` 建立；後者已於階段 14 設定實際網址。未建立正式環境設定。VITE_ 不是機密保護。
-- `src/services/demoService.js`：`async getDemoProducts()`，`http.get(`${import.meta.env.BASE_URL}demo/axios-test.json`, { baseURL: window.location.origin })`；驗證 response.data?.products 為 Array，否則 throw Error('測試資料格式不正確')，回傳 products。`public/demo/axios-test.json`：message='Axios request successful'，products 為 P001/測試商品 A/150、P002/B/200、P003/C/250（欄位 id/name/price，完整名稱均有「測試商品」前綴）。
 - `counterStore.js`：`useCounterStore = defineStore('counter', setup)`，count=ref(0)、doubleCount=computed(count*2)、increment()、decrement()、reset()。跨路由保留，重新整理歸零。
-- `BootstrapDemo.vue` 使用上述 store、Bootstrap 6 卡片與 RWD、前往 admin；`ElementPlusDemo.vue` 保留表單輸入、ElMessage、表格、Dialog、計數器、Axios 測試卡片。API 測試狀態 `apiProducts`、`isLoading`、`errorMessage`，`fetchDemoProducts()` 防重複、try/catch/finally。Demo 尚有路由相依，不直接刪除。
+- `BootstrapDemo.vue` 保留前台整合展示；`ElementPlusDemo.vue` 保留表單、表格、Dialog、計數器及 MockAPI 商品讀取。Axios 本地測試卡片、Service 與 JSON 資料已移除。
 - Vitest：devDependency、預設 Node 環境，沿用 vite.config.js；`test: vitest run`、`test:watch: vitest`。無 jsdom/Vue Test Utils/E2E。其他 scripts 為 dev/build/preview。
 
 ## 3. 現有路由及 Layout（09–13）
