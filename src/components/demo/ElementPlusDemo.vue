@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useCounterStore } from '../../stores/counterStore'
 import { getDemoProducts } from '../../services/demoService'
+import { getProducts } from '../../services/productService'
 
 const counterStore = useCounterStore()
 const inputValue = ref('')
@@ -11,6 +12,10 @@ const dialogVisible = ref(false)
 const apiProducts = ref([])
 const isLoading = ref(false)
 const errorMessage = ref('')
+
+const mockApiProducts = ref([])
+const isProductLoading = ref(false)
+const productError = ref('')
 
 const tableData = [
   {
@@ -54,6 +59,22 @@ async function fetchDemoProducts() {
     console.error(error)
   } finally {
     isLoading.value = false
+  }
+}
+
+async function fetchProducts() {
+  if (isProductLoading.value) return
+
+  isProductLoading.value = true
+  productError.value = ''
+
+  try {
+    mockApiProducts.value = await getProducts()
+  } catch (error) {
+    productError.value = '無法取得商品資料'
+    console.error(error)
+  } finally {
+    isProductLoading.value = false
   }
 }
 
@@ -199,6 +220,57 @@ async function fetchDemoProducts() {
         </el-button>
       </template>
     </el-dialog>
+    <el-card>
+  <template #header>
+    <span>MockAPI 商品資料測試</span>
+  </template>
+
+  <el-button
+    type="primary"
+    :loading="isProductLoading"
+    @click="fetchProducts"
+  >
+    取得商品資料
+  </el-button>
+
+  <el-alert
+    v-if="productError"
+    :title="productError"
+    type="error"
+    :closable="false"
+    class="api-error"
+  />
+
+  <el-table
+    :data="mockApiProducts"
+    stripe
+    border
+    class="api-table"
+  >
+    <el-table-column prop="id" label="商品 ID" />
+    <el-table-column prop="name" label="商品名稱" />
+
+    <el-table-column label="規格數量">
+      <template #default="{ row }">
+        {{ row.variants.length }}
+      </template>
+    </el-table-column>
+
+    <el-table-column label="團購數量">
+      <template #default="{ row }">
+        {{ row.campaigns.length }}
+      </template>
+    </el-table-column>
+
+    <el-table-column label="狀態">
+      <template #default="{ row }">
+        <el-tag :type="row.isActive ? 'success' : 'info'">
+          {{ row.isActive ? '啟用' : '停用' }}
+        </el-tag>
+      </template>
+    </el-table-column>
+  </el-table>
+</el-card>
   </section>
 </template>
 
