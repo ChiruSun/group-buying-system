@@ -21,6 +21,9 @@ async function handleLogout() {
         <el-menu-item index="/admin/members"> 會員管理 </el-menu-item>
         <el-menu-item index="/admin/products">商品管理</el-menu-item>
         <el-menu-item index="/admin/campaigns">團購活動管理</el-menu-item>
+        <el-menu-item index="/admin/orders">訂單管理</el-menu-item>
+        <el-menu-item index="/admin/arrivals">到貨管理</el-menu-item>
+        <el-menu-item index="/admin/pickups">取貨與付款</el-menu-item>
       </el-menu>
     </el-aside>
 
@@ -99,9 +102,9 @@ async function handleLogout() {
     gap: 8px;
     padding: 12px;
   }
-  .admin-sidebar {
-    display: none;
-  }
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100% !important; border-right: 0; border-bottom: 1px solid var(--el-border-color); }
+  .admin-sidebar :deep(.el-menu) { display: flex; flex-wrap: wrap; }
 
   .admin-header {
     padding: 0 12px;

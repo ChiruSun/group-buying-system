@@ -8,7 +8,6 @@ import AuthLayout from "../layouts/AuthLayout.vue";
 import MemberManageView from "../views/admin/MemberManageView.vue";
 import InvitationView from "../views/auth/InvitationView.vue";
 
-import BootstrapDemo from "../components/demo/BootstrapDemo.vue";
 import ElementPlusDemo from "../components/demo/ElementPlusDemo.vue";
 import LoginView from "../views/auth/LoginView.vue";
 import ForbiddenView from "../views/error/ForbiddenView.vue";
@@ -16,6 +15,12 @@ import NotFoundView from "../views/error/NotFoundView.vue";
 
 import ProductListView from "../views/admin/ProductListView.vue";
 import CampaignManageView from "../views/admin/CampaignManageView.vue";
+
+import StorefrontView from "../views/member/StorefrontView.vue";
+import MyOrdersView from "../views/member/MyOrdersView.vue";
+import OrderManageView from "../views/admin/OrderManageView.vue";
+import ArrivalManageView from "../views/admin/ArrivalManageView.vue";
+import PickupManageView from "../views/admin/PickupManageView.vue";
 
 const routes = [
   {
@@ -28,8 +33,9 @@ const routes = [
       {
         path: "",
         name: "home",
-        component: BootstrapDemo,
+        component: StorefrontView,
       },
+      { path: "my-orders", name: "my-orders", component: MyOrdersView },
     ],
   },
   {
@@ -56,6 +62,9 @@ const routes = [
         name: "admin-campaigns",
         component: CampaignManageView,
       },
+      { path: "orders", name: "admin-orders", component: OrderManageView },
+      { path: "arrivals", name: "admin-arrivals", component: ArrivalManageView },
+      { path: "pickups", name: "admin-pickups", component: PickupManageView },
     ],
   },
   {

@@ -41,6 +41,10 @@ export async function deleteProduct(productId) {
   if (!Array.isArray(current.campaigns) || current.campaigns.length) {
     throw new Error('商品已有團購關聯或資料異常，請改為停用')
   }
+  const { data: orders } = await http.get('/orders')
+  if (!Array.isArray(orders) || orders.some(o => o.productId === productId)) {
+    throw new Error('商品已有訂單關聯或資料異常，請改為停用')
+  }
   const { data } = await http.delete(`/products/${productId}`)
   return data
 }

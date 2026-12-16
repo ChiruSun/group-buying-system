@@ -141,8 +141,14 @@ async function copyInvitation() {
 
 .invitation-result {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
+}
+
+.invitation-result :deep(.el-input) {
+  flex: 1 1 240px;
+  min-width: 0;
 }
 
 .el-table {

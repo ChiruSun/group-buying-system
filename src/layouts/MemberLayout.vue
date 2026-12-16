@@ -15,7 +15,7 @@ async function handleLogout() {
 <template>
   <div class="member-layout">
     <header class="border-bottom">
-      <nav class="container py-3 d-flex justify-content-between align-items-center">
+      <nav class="container py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
         <RouterLink
           :to="{ name: 'home' }"
           class="text-decoration-none"
@@ -23,9 +23,13 @@ async function handleLogout() {
           團購訂單管理系統
         </RouterLink>
 
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
   <template v-if="authStore.isLoggedIn">
     <span>{{ authStore.currentUser.name }}</span>
+
+    <RouterLink to="/my-orders">
+      我的團購
+    </RouterLink>
 
     <RouterLink
       v-if="authStore.isAdmin"

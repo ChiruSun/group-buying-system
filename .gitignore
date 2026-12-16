@@ -31,3 +31,6 @@ dist-ssr
 
 # OS files(chatGPT建議)
 Thumbs.db
+
+# agant
+ai_agent

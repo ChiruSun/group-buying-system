@@ -133,7 +133,7 @@ onMounted(loadProducts)
       <el-form-item label="啟用"><el-switch v-model="form.isActive" /></el-form-item>
       <el-form-item label="商品規格">
         <div style="width: 100%">
-          <div v-for="variant in form.variants" :key="variant.id" style="display:flex; align-items:center; gap:12px; margin-bottom:8px">
+          <div v-for="variant in form.variants" :key="variant.id" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:8px">
             <el-input v-model="variant.name" placeholder="規格名稱" :disabled="locked && existingVariantIds.includes(variant.id)" />
             <el-switch v-model="variant.isActive" aria-label="規格啟用狀態" />
           </div>
