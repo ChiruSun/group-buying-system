@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+    </linearGradient>
+    <path id="bank" fill="url(#mist)" d="M0 0c44-11 78 9 95 40 57-28 128 6 138 68 50-10 89 10 111 48 45-13 97 8 112 40 49-7 90 9 129 40H0Z"/>
+  </defs>
+  <g opacity=".52">
+    <use href="#bank" transform="translate(0 112) scale(.85 .8)"/>
+    <use href="#bank" transform="translate(1440 58) scale(-.74 .85)"/>
+  </g>
+  <g opacity=".85">
+    <use href="#bank" transform="translate(0 242) scale(1.25 1.45)"/>
+    <use href="#bank" transform="translate(1440 178) scale(-1.1 1.55)"/>
+    <use href="#bank" transform="translate(1440 340) scale(-1.42 1.1)"/>
+    <use href="#bank" transform="translate(0 402) scale(.9 .8)"/>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 <template>
   <main class="auth-layout">
     <div class="auth-content">
+      <div class="brand">團購訂單管理系統</div>
       <RouterView />
     </div>
   </main>

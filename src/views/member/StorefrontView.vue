@@ -92,49 +92,54 @@ async function submit() {
 onMounted(load);
 </script>
 <template>
-  <section class="container py-3">
-    <h1>團購商城</h1>
-    <p>
-      未完成訂購：{{
-        pending.reduce((s, o) => s + effectiveQuantity(o), 0)
-      }}
-      件｜預計應付 NT$ {{ pending.reduce((s, o) => s + orderAmount(o), 0) }}
-    </p>
-    <el-alert
-      v-if="pickupSummary.orders.length"
-      :title="`待取貨 ${pickupSummary.quantity} 件｜待付款 NT$ ${pickupSummary.amount}${pickupSummary.overdue ? '｜有逾期訂單' : ''}`"
-      type="warning"
-      :closable="false"
-      show-icon
-      class="mb-3"
-    >
-      <RouterLink to="/my-orders">查看我的團購與取貨期限</RouterLink>
-    </el-alert>
-    <RouterLink to="/my-orders">我的團購</RouterLink>
-    <p v-if="error && !dialog" role="alert">{{ error }}</p>
-    <p v-if="message" role="status">{{ message }}</p>
-    <p v-if="busy && !dialog" role="status">處理中…</p>
-    <p v-else-if="!campaigns.length">目前沒有開放團購</p>
-    <div class="row g-3 my-3">
-      <div v-for="c in campaigns" :key="c.id" class="col-12 md:col-6">
-        <article class="card p-3 h-100">
-          <img
-            v-if="c.imageUrl"
-            :src="c.imageUrl"
-            :alt="c.productName"
-            class="img-fluid"
-          />
-          <h2 class="h5">{{ c.productName }}｜{{ c.name }}</h2>
-          <p>截單：{{ new Date(c.deadline).toLocaleString("zh-TW") }}</p>
-          <p>NT$ {{ Math.min(...c.variants.map((v) => v.unitPrice)) }} 起</p>
-          <button
-            class="btn btn-solid theme-primary"
-            :disabled="busy"
-            @click="open(c)"
-          >
-            查看詳情
-          </button>
-        </article>
+  <section class="storefront">
+    <div class="sky">
+      <h1>團購商城</h1>
+      <p>
+        未完成訂購：{{
+          pending.reduce((s, o) => s + effectiveQuantity(o), 0)
+        }}
+        件｜預計應付 NT$ {{ pending.reduce((s, o) => s + orderAmount(o), 0) }}
+      </p>
+      <RouterLink to="/my-orders">我的團購 <span aria-hidden="true">→</span></RouterLink>
+    </div>
+    <div class="catalog">
+      <h2>開放團購</h2>
+      <el-alert
+        v-if="pickupSummary.orders.length"
+        :title="`待取貨 ${pickupSummary.quantity} 件｜待付款 NT$ ${pickupSummary.amount}${pickupSummary.overdue ? '｜有逾期訂單' : ''}`"
+        type="warning"
+        :closable="false"
+        show-icon
+        class="mb-3"
+      >
+        <RouterLink to="/my-orders">查看我的團購與取貨期限</RouterLink>
+      </el-alert>
+      <p v-if="error && !dialog" role="alert">{{ error }}</p>
+      <p v-if="message" role="status">{{ message }}</p>
+      <p v-if="busy && !dialog" role="status">處理中…</p>
+      <p v-else-if="!campaigns.length">目前沒有開放團購</p>
+      <div class="products">
+        <div v-for="c in campaigns" :key="c.id">
+          <article class="card">
+            <img
+              v-if="c.imageUrl"
+              :src="c.imageUrl"
+              :alt="c.productName"
+              class="img-fluid"
+            />
+            <h2 class="h5">{{ c.productName }}｜{{ c.name }}</h2>
+            <p>截單：{{ new Date(c.deadline).toLocaleString("zh-TW") }}</p>
+            <p>NT$ {{ Math.min(...c.variants.map((v) => v.unitPrice)) }} 起</p>
+            <button
+              class="btn btn-solid theme-primary"
+              :disabled="busy"
+              @click="open(c)"
+            >
+              查看詳情
+            </button>
+          </article>
+        </div>
       </div>
     </div>
     <el-dialog
@@ -198,3 +203,4 @@ onMounted(load);
     </el-dialog>
   </section>
 </template>
+

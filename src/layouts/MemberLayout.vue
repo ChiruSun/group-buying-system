@@ -15,10 +15,10 @@ async function handleLogout() {
 <template>
   <div class="member-layout">
     <header class="border-bottom">
-      <nav class="container py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <nav class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
         <RouterLink
           :to="{ name: 'home' }"
-          class="text-decoration-none"
+          class="brand"
         >
           團購訂單管理系統
         </RouterLink>
